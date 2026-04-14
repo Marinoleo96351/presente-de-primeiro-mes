@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Primeiro Mês 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ========== RESET & BASE ========== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #c084fc;
+    --rose-d:  #a855f7;
+    --red:     #7e22ce;
+    --crimson: #4c1d95;
+    --dark:    #0f0a1a;
+    --dark2:   #1a0f2e;
+    --dark3:   #2a1b45;
+    --cream:   #f5f3ff;
+    --gold:    #c4b5fd;
+    --white:   #fdfaff;
+    --text:    #ede9fe;
+    --muted:   #b8a9d9;
+    --glow: 0 0 40px rgba(244,167,185,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ========== CURSOR HEARTS ========== */
+  .cursor-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1rem;
+    animation: floatUp 1.2s ease-out forwards;
+    z-index: 9999;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+  }
+
+  /* ========== PARTICLES ========== */
+  #particles {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    font-size: clamp(0.6rem, 1.5vw, 1rem);
+    animation: drift linear infinite;
+    opacity: 0;
+  }
+  @keyframes drift {
+    0%   { opacity: 0; transform: translateY(100vh) rotate(0deg); }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  /* ========== PROGRESS BAR ========== */
+  #progress-bar {
+    position: fixed; top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose-d), var(--gold), var(--rose));
+    width: 0%;
+    z-index: 1000;
+    transition: width 0.2s ease;
+    box-shadow: 0 0 8px var(--rose);
+  }
+
+  /* ========== NAV DOTS ========== */
+  #nav-dots {
+    position: fixed; right: 1.5rem; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 0.75rem;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--dark3);
+    border: 1.5px solid var(--rose-d);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .nav-dot.active {
+    background: var(--rose-d);
+    box-shadow: 0 0 10px var(--rose);
+    transform: scale(1.4);
+  }
+
+  /* ========== SECTIONS ========== */
+  section {
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.5rem;
+  }
+
+  /* ========== HERO ========== */
+  #hero {
+    background: radial-gradient(ellipse at 50% 30%, #3f1a2a 0%, var(--dark) 70%);
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .hero-date {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s ease forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s ease forwards;
+  }
+  .hero-title em { color: var(--rose); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 420px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s ease forwards;
+  }
+  .hero-btn {
+    margin-top: 1rem;
+    padding: 0.85rem 2.5rem;
+    border-radius: 50px;
+    border: 1.5px solid var(--rose-d);
+    background: transparent;
+    color: var(--rose);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    opacity: 0;
+    animation: fadeUp 0.9s 1.2s ease forwards;
+  }
+  .hero-btn:hover {
+    background: var(--rose-d);
+    color: var(--dark);
+    box-shadow: 0 0 20px rgba(232,120,154,0.4);
+    transform: translateY(-2px);
+  }
+  .hero-ornament {
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.04;
+    user-select: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-ornament.left  { left: -3rem; top: 20%; }
+  .hero-ornament.right { right: -3rem; bottom: 20%; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.06); }
+  }
+
+  /* ========== ROADMAP ========== */
+  #roadmap {
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
+    gap: 3rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    max-width: 620px;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 2rem; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--rose-d) 20%, var(--rose-d) 80%, transparent);
+  }
+  .tl-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .tl-dot {
+    min-width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--dark3);
+    border: 2px solid var(--rose-d);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    transition: all 0.35s ease;
+    box-shadow: 0 0 0 0 var(--rose);
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+  .tl-item:hover .tl-dot,
+  .tl-item.active .tl-dot {
+    background: var(--rose-d);
+    box-shadow: 0 0 20px rgba(232,120,154,0.5);
+    transform: scale(1.1);
+  }
+  .tl-text { padding-top: 0.75rem; }
+  .tl-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--white);
+    transition: color 0.3s;
+  }
+  .tl-item:hover .tl-text h3,
+  .tl-item.active .tl-text h3 { color: var(--rose); }
+  .tl-text p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    font-weight: 300;
+  }
+
+  /* ========== CONTENT SECTIONS ========== */
+  .content-section {
+    background: linear-gradient(180deg, var(--dark2) 0%, var(--dark) 100%);
+  }
+  .content-card {
+    max-width: 680px;
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(244,167,185,0.12);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--glow);
+  }
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 300;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .card-body {
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .card-body p { margin-bottom: 1rem; }
+  .card-body em { color: var(--rose); font-style: italic; }
+  .card-body strong { color: var(--white); font-weight: 400; }
+
+  /* moments list */
+  .moments-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .moments-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    background: rgba(244,167,185,0.06);
+    border-radius: 12px;
+    border-left: 2px solid var(--rose-d);
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    transition: background 0.3s;
+  }
+  .moments-list li:hover { background: rgba(244,167,185,0.1); }
+  .moments-list li .m-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* letter */
+  .letter {
+    background: rgba(244,167,185,0.04);
+    border-radius: 16px;
+    border: 1px solid rgba(244,167,185,0.1);
+    padding: 1.75rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .letter-sig {
+    margin-top: 1.25rem;
+    color: var(--rose);
+    font-size: 1.1rem;
+    font-style: normal;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* gallery */
+  .gallery-placeholder {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .gallery-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--dark3), var(--crimson));
+    border: 1px solid rgba(244,167,185,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.4rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-item {
+  aspect-ratio: 4/5;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;}
+
+
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(244,167,185,0.08);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+  .gallery-item:hover { transform: scale(1.03); border-color: var(--rose-d); }
+  .gallery-item .g-icon { font-size: 2rem; opacity: 0.5; }
+  .gallery-item span { opacity: 0.6; text-align: center; padding: 0 0.3rem; }
+
+  /* future promises */
+  .promises {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .promise-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(212,168,83,0.06);
+    border-radius: 14px;
+    border: 1px solid rgba(212,168,83,0.15);
+    transition: all 0.3s ease;
+  }
+  .promise-item:hover {
+    background: rgba(212,168,83,0.1);
+    transform: translateX(4px);
+  }
+  .promise-icon { font-size: 1.4rem; }
+  .promise-text { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .promise-text strong { color: var(--gold); font-weight: 400; }
+
+  /* ========== SURPRISE SECTION ========== */
+  #surprise {
+    background: radial-gradient(ellipse at 50% 50%, #3f1a2a 0%, var(--dark) 70%);
+    text-align: center;
+    gap: 2rem;
+  }
+  .surprise-btn {
+    padding: 1rem 2.75rem;
+    border-radius: 50px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .surprise-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold), var(--rose-d));
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .surprise-btn span { position: relative; z-index: 1; }
+  .surprise-btn:hover {
+    color: var(--dark);
+    box-shadow: 0 0 30px rgba(212,168,83,0.4);
+    transform: scale(1.04);
+  }
+  .surprise-btn:hover::before { opacity: 1; }
+
+  .surprise-msg {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    animation: popIn 0.6s ease forwards;
+  }
+  .surprise-msg.show { display: flex; }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.8); }
+    70%  { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .surprise-hearts {
+    font-size: 2rem;
+    animation: heartBeat 1s ease-in-out infinite;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.2); }
+  }
+  .surprise-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    font-weight: 300;
+    color: var(--white);
+    max-width: 480px;
+    line-height: 1.5;
+  }
+  .surprise-text em { color: var(--rose); }
+
+  /* ========== REVEAL ANIMATION ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== DIVIDER ========== */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-d), transparent);
+    margin: 1rem auto;
+  }
+
+  /* ========== MOBILE ========== */
+  @media (max-width: 600px) {
+    #nav-dots { display: none; }
+    .gallery-placeholder { grid-template-columns: repeat(2, 1fr); }
+    .content-card { padding: 1.75rem 1.25rem; }
+    .timeline::before { left: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Nav Dots -->
+<nav id="nav-dots">
+  <div class="nav-dot active" data-section="hero" title="Início"></div>
+  <div class="nav-dot" data-section="roadmap" title="Nossa Jornada"></div>
+  <div class="nav-dot" data-section="sec-inicio" title="Como tudo começou"></div>
+  <div class="nav-dot" data-section="sec-momentos" title="Nossos momentos"></div>
+  <div class="nav-dot" data-section="sec-sentimentos" title="O que eu sinto"></div>
+  <div class="nav-dot" data-section="sec-memorias" title="Nossas memórias"></div>
+  <div class="nav-dot" data-section="sec-futuro" title="Nosso futuro"></div>
+  <div class="nav-dot" data-section="surprise" title="Surpresa"></div>
+</nav>
+
+<!-- Floating Particles -->
+<div id="particles"></div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-ornament left">♡</div>
+  <div class="hero-ornament right">♡</div>
+  <p class="hero-date">Março → Abril 2026 &nbsp;·&nbsp; 1 mês juntos</p>
+  <h1 class="hero-title">Nosso primeiro mês,<br><em>Giovanna</em> 💖</h1>
+  <div class="divider"></div>
+  <p class="hero-sub">Uma pequena jornada do que já vivemos juntos — e de tudo que ainda está por vir.</p>
+  <button class="hero-btn" onclick="scrollToSection('roadmap')">Começar ✨</button>
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section id="roadmap">
+  <div class="reveal">
+    <p class="section-label">Nossa história</p>
+    <h2 class="section-heading">A nossa jornada</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="timeline reveal">
+    <div class="tl-item" onclick="scrollToSection('sec-inicio')">
+      <div class="tl-dot">💬</div>
+      <div class="tl-text">
+        <h3>Como tudo começou</h3>
+        <p>O momento em que tudo mudou</p>
+      </div>
+    </div>
+    <div class="tl-item" onclick="scrollToSection('sec-momentos')">
+      <div class="tl-dot">😂</div>
+      <div class="tl-text">
+        <h3>Nossos momentos</h3>
+        <p>Esses que a gente nunca esquece</p>
+      </div>
+    </div>
+    <div class="tl-item" onclick="scrollToSection('sec-sentimentos')">
+      <div class="tl-dot">❤️</div>
+      <div class="tl-text">
+        <h3>O que eu sinto por você, Giovanna</h3>
+        <p>Uma carta do fundo do coração</p>
+      </div>
+    </div>
+    <div class="tl-item" onclick="scrollToSection('sec-memorias')">
+      <div class="tl-dot">📸</div>
+      <div class="tl-text">
+        <h3>Nossas memórias</h3>
+        <p>Momentos que ficam pra sempre</p>
+      </div>
+    </div>
+    <div class="tl-item" onclick="scrollToSection('sec-futuro')">
+      <div class="tl-dot">🔮</div>
+      <div class="tl-text">
+        <h3>Nosso futuro</h3>
+        <p>Tudo que ainda vamos viver</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO TUDO COMEÇOU ===== -->
+<section id="sec-inicio" class="content-section">
+  <div class="content-card reveal">
+    <div class="card-icon">💬</div>
+    <h2 class="card-title">Como tudo começou</h2>
+    <div class="divider"></div>
+    <div class="card-body">
+        <p>Tudo começou antes mesmo de dezembro… com algo simples, quase sem intenção. Eu curti uma foto sua — e pouco tempo
+            depois, você curtiu uma minha, naquela foto da cachoeira. Na época, parecia só mais um detalhe… mas hoje eu vejo
+            que talvez ali já estivesse começando algo muito maior.</p>
+    
+        <p>Então veio a virada do ano… e, de alguma forma, <em>minha vida mudou</em>. Como se tudo tivesse começado a fazer
+            mais sentido depois disso.</p>
+    
+        <p>Eu nunca vou esquecer da primeira vez que a gente saiu, lá em janeiro. Que primeiro encontro, hein… você tava
+            <strong>linda demais</strong> naquele dia — na verdade, você é linda em todos os dias, mas naquele… foi
+            diferente. Foi especial.</p>
+    
+        <p>Desde então, cada momento com você foi me mostrando o quanto isso tudo é real. E sem perceber, eu fui me
+            envolvendo, me aproximando… até que hoje eu posso dizer com certeza: <em>eu venho me apaixonando por você um
+                pouquinho mais a cada dia</em>.</p>
+    
+        <p>E como eu te disse há um mês atrás… <strong>você é a luz da minha vida</strong>. Você chegou e deixou tudo mais
+            leve, mais alegre, mais colorido. E hoje eu não consigo mais imaginar minha vida — nem o meu futuro — sem você,
+            <em>Giovanna</em>. 💖</p>
+    </div>
+    </div>
+    </section>
+
+<!-- ===== NOSSOS MOMENTOS ===== -->
+<section id="sec-momentos" class="content-section">
+  <div class="content-card reveal">
+    <div class="card-icon">😂</div>
+    <h2 class="card-title">Nossos momentos</h2>
+    <div class="divider"></div>
+    <ul class="moments-list">
+      <li>
+        <span class="m-icon">🌙</span>
+        <span>Aquelas conversas que começavam sem hora marcada e terminavam depois da meia-noite.(poucas porque na maioria vc durmia kkk)</span>
+      </li>
+      <li>
+        <span class="m-icon">😂</span>
+        <span>As risadas que a gente deu zuando o Mauro.</span>
+      </li>
+      <li>
+        <span class="m-icon">🫶</span>
+        <span>O jeito que você me olha quando acha que eu não tô vendo — mas eu sempre to.</span>
+      </li>
+      <li>
+        <span class="m-icon">🎶</span>
+        <span>Uma música do Shaw mendes tocando e voce avaliando minha bela performace.</span>
+      </li>
+      <li>
+        <span class="m-icon">☕</span>
+        <span>Momentos tranquilos, sem pressa só existindo juntos. Simples assim e perfeito assim.</span>
+      </li>
+      <li>
+        <span class="m-icon">💌</span>
+        <span>Cada mensagem sua que fazia meu dia ser completamente diferente (pra melhor.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== O QUE EU SINTO ===== -->
+<section id="sec-sentimentos" class="content-section">
+  <div class="content-card reveal">
+    <div class="card-icon">❤️</div>
+    <h2 class="card-title">O que eu sinto por você</h2>
+    <div class="divider"></div>
+    <div class="letter">
+      <p>Giovanna,</p>
+      <p>Existe uma versão de mim antes de você, e uma versão depois. E a diferença entre as duas é enorme.</p>
+      <p>Você chegou sem avisar, com aquele jeito seu que não dá pra ignorar. Seu sorriso, sua voz, sua forma de ver o mundo — tudo isso foi me envolvendo aos poucos, até que um dia eu olhei e percebi: <em>não consigo mais imaginar meu dia sem você</em>.</p>
+      <p>Não é perfeito, porque nada é. Mas com você, até as imperfeições têm uma beleza que eu não sei explicar. Você me faz querer ser mais, sentir mais, viver mais.</p>
+      <p>Um mês parece pouco. E ao mesmo tempo, parece que você já era parte de mim há muito mais tempo que isso. Talvez porque quando é certo, <em>a gente sabe.</em></p>
+      <p>Obrigado por cada segundo. Por cada risada, cada conversa, cada silêncio compartilhado. Obrigado por existir do jeito que você existe.</p>
+      <div class="letter-sig">Com amor, sempre. 💖</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOSSAS MEMÓRIAS ===== -->
+<section id="sec-memorias" class="content-section">
+  <div class="content-card reveal">
+    <div class="card-icon">📸</div>
+    <h2 class="card-title">Nossas memórias</h2>
+    <p class="card-body" style="text-align:center;margin-bottom:1.25rem;">
+      Cada foto é um momento guardado. Um pedacinho da nossa história.
+    </p>
+    <div class="gallery-placeholder" style="grid-template-columns: repeat(2, 1fr); max-width: 480px; margin: 0 auto;">
+      <div class="gallery-item">
+        <img src="Imagens/Leo- Gi.jpg" alt="Nossa foto">
+      </div>
+      <div class="gallery-item">
+        <img src="Imagens/leo - Gi.jpg" alt="Nossa foto">
+      </div>
+    </div>
+    <p style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:1rem;font-style:italic;">
+      (E muitas outras que a gente ainda vai tirar juntos (OBS: dona Giovanna não gosta de tirar foto kkkkk))
+    </p>
+  </div>
+</section>
+
+<!-- ===== NOSSO FUTURO ===== -->
+<section id="sec-futuro" class="content-section">
+  <div class="content-card reveal">
+    <div class="card-icon">🔮</div>
+    <h2 class="card-title">Nosso futuro</h2>
+    <div class="divider"></div>
+    <p class="card-body" style="margin-bottom:1.5rem;text-align:center;">
+      Um mês é só o começo. Aqui estão algumas coisas que quero viver com você:
+    </p>
+    <div class="promises">
+      <div class="promise-item">
+        <span class="promise-icon">✈️</span>
+        <div class="promise-text"><strong>Viajar juntos</strong> — descobrir lugares novos, criar histórias em cada cidade.</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">🌙</span>
+        <div class="promise-text"><strong>Noites inesquecíveis</strong> — conversando até o sol nascer, sem pressa nenhuma.</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">🍕</span>
+        <div class="promise-text"><strong>Experiências simples</strong> — porque os melhores momentos são os mais tranquilos.</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">💪</span>
+        <div class="promise-text"><strong>Crescer juntos</strong> — sendo apoio um do outro em cada fase.</div>
+      </div>
+      <div class="promise-item">
+        <span class="promise-icon">❤️</span>
+        <div class="promise-text"><strong>Amar cada vez mais</strong> — porque o que eu sinto hoje é só o começo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SURPRESA ===== -->
+<section id="surprise">
+  <div class="reveal" style="text-align:center;gap:1.5rem;display:flex;flex-direction:column;align-items:center;">
+    <p class="section-label">Para você</p>
+    <h2 class="section-heading" style="max-width:480px;">Tem uma última coisa que eu quero te dizer</h2>
+    <div class="divider"></div>
+    <button class="surprise-btn" onclick="showSurprise()" id="surprise-btn">
+      <span>Clique para a surpresa 🎁</span>
+    </button>
+    <div class="surprise-msg" id="surprise-msg">
+      <div class="surprise-hearts">💖 💕 💗</div>
+      <p class="surprise-text">
+        <em>Giovanna</em>, esse foi só o começo…
+        <br><br>
+        eu te amo ❤️
+      </p>
+      <div class="surprise-hearts" style="font-size:1.4rem;animation-delay:0.3s;">🌹 💫 🌹</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ========== PARTICLES ========== */
+  const emojis = ['♡', '❤', '✿', '·', '✦', '♡', '❤', '✿'];
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (12 + Math.random() * 18) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.fontSize = (0.5 + Math.random() * 0.8) + 'rem';
+    p.style.color = ['#f4a7b9','#e8789a','#d4a853','#c0395a'][Math.floor(Math.random()*4)];
+    container.appendChild(p);
+  }
+
+  /* ========== CURSOR HEARTS ========== */
+  document.addEventListener('click', e => {
+    const h = document.createElement('div');
+    h.className = 'cursor-heart';
+    h.textContent = ['❤️','💕','✨','💖'][Math.floor(Math.random()*4)];
+    h.style.left = e.clientX + 'px';
+    h.style.top  = e.clientY + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 1200);
+  });
+
+  /* ========== SCROLL REVEAL ========== */
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => obs.observe(el));
+
+  /* ========== PROGRESS BAR ========== */
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const pct  = (window.scrollY / docH) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    updateNavDots();
+  });
+
+  /* ========== NAV DOTS ========== */
+  const sections = ['hero','roadmap','sec-inicio','sec-momentos','sec-sentimentos','sec-memorias','sec-futuro','surprise'];
+  const dots = document.querySelectorAll('.nav-dot');
+
+  function updateNavDots() {
+    let current = 0;
+    sections.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - window.innerHeight / 2) current = i;
+    });
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => scrollToSection(sections[i]));
+  });
+
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ========== TIMELINE ACTIVE ========== */
+  const tlMap = {
+    'sec-inicio':      0,
+    'sec-momentos':    1,
+    'sec-sentimentos': 2,
+    'sec-memorias':    3,
+    'sec-futuro':      4,
+  };
+  const tlItems = document.querySelectorAll('.tl-item');
+  const sectionObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && tlMap[e.target.id] !== undefined) {
+        tlItems.forEach(t => t.classList.remove('active'));
+        tlItems[tlMap[e.target.id]]?.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  Object.keys(tlMap).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObs.observe(el);
+  });
+
+  /* ========== SURPRISE ========== */
+  function showSurprise() {
+    const btn = document.getElementById('surprise-btn');
+    const msg = document.getElementById('surprise-msg');
+    btn.style.display = 'none';
+    msg.classList.add('show');
+    // burst of hearts
+    for (let i = 0; i < 12; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'cursor-heart';
+        h.textContent = ['❤️','💖','💕','💗','✨'][Math.floor(Math.random()*5)];
+        h.style.left = (20 + Math.random() * 60) + 'vw';
+        h.style.top  = (30 + Math.random() * 40) + 'vh';
+        h.style.fontSize = (1 + Math.random()) + 'rem';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }, i * 120);
+    }
+  }
+</script>
+</body>
+</html>
